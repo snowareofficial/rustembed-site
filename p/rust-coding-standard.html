@@ -1,0 +1,56 @@
+<blockquote>
+<p>英文版 / English: <a href="#/post/rust-coding-standard?lang=en" target="_blank" rel="nofollow noopener">Read in English</a></p>
+</blockquote>
+<p>《信息技术 程序设计语言 Rust 编码规则（报批稿）》正在公开征求意见。工信部公示时间是 2026 年 12 月 11 日到 2027 年 1 月 9 日，反馈方式只列了一个电话 <code>010-68205241</code>（<a href="https://www.miit.gov.cn/gzcy/yjzj/art/2026/art_e848e1f54f454ea89245d9d7a398a6c5.html" target="_blank" rel="nofollow noopener">公示通知</a>）。</p>
+<p>官方渠道只有电话，书面意见不太好沉淀，所以我在 GitHub 上开了个仓库 &lt;https://github.com/sorg-snoware/rstdwo&gt;（Gitee &lt;https://gitee.com/rustembed/rstdwo&gt; 是国内备份），把 60 页的报批稿转成了 Markdown，方便大家按条款对照、提具体意见。计划 <strong>12 月 29 日前收意见，12 月 30 日整理成一份汇总递交</strong>，同时把汇总副本公开出来。</p>
+<p>做这件事的出发点很简单：把大家对这份标准的意见收拢到一个公开、能追溯的地方，逐条核对后汇总成一份能交出去的材料。最终标准怎么改还是起草组说了算，这里只是把意见整理好、递上去。</p>
+<h3 id="我们已经做了什么">我们已经做了什么</h3>
+<p>报批稿原文是 60 页 PDF。我把它逐页转成 Markdown，并整理了一下结构：</p>
+<ul>
+<li>去掉水印、页眉页脚和纯页码，同时保留页码标记，方便回查 PDF；</li>
+<li>按章节拆分：封面、目次、前言、引言各自独立，第 1～5 章合并成总则，第 15 章“安全”按四个小节拆开；</li>
+<li>五张表格重排成 Markdown 表格，修正 PDF 双栏抽取造成的单元格错位；</li>
+<li>代码示例按 Rust 习惯断行、补缩进，把跨页断开的代码接回去；</li>
+<li>对照原文逐行检查，确认清洗和切分没弄丢正文。</li>
+</ul>
+<p>仓库里现在有 19 个章节文件、一份中英双语说明，以及原始 PDF，可以直接对照看，也可以只挑关心的条款。</p>
+<h3 id="目前进展">目前进展</h3>
+<ul>
+<li>已经在 GitHub Issues 提了 10 条示例 <code>std-issue</code>，覆盖术语一致性、规则 6.4/9.1/10.4/12/13/15.1.3 等具体问题，供大家参考意见怎么写：&lt;https://github.com/sorg-snoware/rstdwo/issues&gt;。</li>
+<li>仓库里另开了两条分支：<code>pure</code> 只放原标准（原始 PDF 和逐字转写），作为不动的基线；<code>modified</code> 是按目前的 issue 合并出来的修订建议稿，改动逐条对应 issue，可以用 <code>git diff pure..modified</code> 看：&lt;https://github.com/sorg-snoware/rstdwo/tree/modified&gt;。</li>
+<li>还在继续按条款收意见、核对、整理。</li>
+</ul>
+<h3 id="哪几类意见最有用">哪几类意见最有用</h3>
+<p>下面只是建议优先看的方向，不是对规则技术内容的定论，最后以大家讨论和起草组意见为准：</p>
+<table>
+<thead><tr><th>方向</th><th>具体例子</th></tr></thead>
+<tbody>
+<tr><td>条款可读性</td><td>同一条规则里“正例/反例”和规则正文挤在一行，约束边界容易漏看</td></tr>
+<tr><td>示例可运行性</td><td>示例编译不过、注释和实际输出对不上，或者跨页后语义不连贯（如规则 6.4、15.1.3）</td></tr>
+<tr><td>技术表述准确性</td><td>解释和 Rust 规范或编译器实际行为不符（如规则 10.4 关于省略 ABI 的说明）</td></tr>
+<tr><td>术语一致性</td><td><code>外部函数调用接口</code>/<code>外部函数接口</code>、<code>错误处理</code>/<code>出错处理</code>，以及和现行 Rust 中文文档译名是否一致（比如保留 <code>crate</code>、<code>trait</code>，用「生命周期」）</td></tr>
+<tr><td>实践与范围</td><td>和 rustfmt/Clippy、常见写法是否对齐；有没有漏掉 <code>?</code> 运算符这类日常用法；arena 等第三方策略作为可选说明，不必写成硬规则</td></tr>
+</tbody>
+</table>
+<p>别的问题也一样欢迎提。上面只是起点。</p>
+<h3 id="怎么参与">怎么参与</h3>
+<p>直接到 GitHub 仓库 &lt;https://github.com/sorg-snoware/rstdwo&gt; 开 Issue 或提 PR（Gitee 备份：&lt;https://gitee.com/rustembed/rstdwo&gt;；Issues 入口：&lt;https://github.com/sorg-snoware/rstdwo/issues&gt;）。<strong>指向标准本身的问题打 <code>std-issue</code> 标签，中文英文都行。愿意署名的话我们会在汇总里写上名字，不想署名就匿名处理。</strong> 一条好意见通常包含：</p>
+<ol>
+<li>条款号，例如 <code>规则 15.2.7</code>；</li>
+<li>原文引用；</li>
+<li>问题是什么：读不懂、例子跑不起来，还是跟另一条冲突；</li>
+<li>建议改成什么，最好附一段能编译的最小示例。</li>
+</ol>
+<p>不想写长文，贴个页码加一句“这里看不懂”也可以，我来整理成能递交的格式。</p>
+<h3 id="时间安排">时间安排</h3>
+<ul>
+<li>官方公示：2026 年 12 月 11 日至 2027 年 1 月 9 日（反馈电话 <code>010-68205241</code>，见上方公示通知）；</li>
+<li>意见收集截止：2026 年 12 月 29 日；</li>
+<li>2026 年 12 月 30 日：整理成一份意见汇总，统一递交并公开副本。</li>
+</ul>
+<p>原文入口：</p>
+<ul>
+<li>官方公示通知：&lt;https://www.miit.gov.cn/gzcy/yjzj/art/2026/art_e848e1f54f454ea89245d9d7a398a6c5.html&gt;</li>
+<li>报批稿 PDF：&lt;https://std.miit.gov.cn/kjsStandproject/front/zxd/gsBatch/pdf?bzNo=2025-1115T-SJ&gt;</li>
+</ul>
+<p>本文同步收录到本站资源库的“Rust 编码规则（报批稿）转录”条目，方便从资源页直接跳转。</p>

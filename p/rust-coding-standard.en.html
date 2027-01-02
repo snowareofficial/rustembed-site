@@ -1,0 +1,56 @@
+<blockquote>
+<p>Chinese version: <a href="#/post/rust-coding-standard" target="_blank" rel="nofollow noopener">阅读中文版</a></p>
+</blockquote>
+<p>The draft industry standard <em>Information technology — Programming languages — Rust coding rules</em> is open for public comments. The MIIT public notice runs from 11 December 2026 to 9 January 2027 and lists only a phone number, <code>010-68205241</code>, for feedback (<a href="https://www.miit.gov.cn/gzcy/yjzj/art/2026/art_e848e1f54f454ea89245d9d7a398a6c5.html" target="_blank" rel="nofollow noopener">official notice</a>).</p>
+<p>Since the official channel is phone-only and written comments are hard to collect, I set up a GitHub repository at &lt;https://github.com/sorg-snoware/rstdwo&gt; (Gitee backup: &lt;https://gitee.com/rustembed/rstdwo&gt;) and transcribed the 60-page PDF into Markdown, so people can go through it clause by clause and leave concrete comments. The plan: collect comments until 29 December, consolidate them into one submission on 30 December, and publish a copy.</p>
+<p>The idea is simple: give everyone a public, traceable place to gather comments, check them clause by clause, and turn them into something we can submit. The final wording is up to the drafting group; this is just how we collect and pass on feedback.</p>
+<h3 id="what-i-ve-done">What I&#x27;ve done</h3>
+<p>The draft is a 60-page PDF. I transcribed it page by page into Markdown and cleaned up the structure:</p>
+<ul>
+<li>removed the watermark, headers/footers and bare page numbers, while keeping page markers so any line can be traced back to the PDF;</li>
+<li>split by chapter: cover, table of contents, foreword and introduction are separate files; Chapters 1–5 are merged into a general section; Chapter 15 (&quot;Safety&quot;) is split into four subsections;</li>
+<li>re-laid-out five tables as Markdown tables, fixing the column interleaving caused by PDF text extraction;</li>
+<li>re-broke and indented Rust examples, reconnecting snippets that had been split across pages;</li>
+<li>checked the transcription line by line so no body text was lost.</li>
+</ul>
+<p>The repository now has 19 chapter files, a bilingual README and the original PDF, so you can compare against the source or just focus on the clauses you care about.</p>
+<h3 id="current-status">Current status</h3>
+<ul>
+<li>Ten example <code>std-issue</code> entries have been filed on GitHub, covering terminology consistency and concrete problems in Rules 6.4, 9.1, 10.4, 12, 13 and 15.1.3, to show the expected format: &lt;https://github.com/sorg-snoware/rstdwo/issues&gt;.</li>
+<li>Two auxiliary branches exist: <code>pure</code> contains only the original standard (source PDF and verbatim transcription) as an untouched baseline; <code>modified</code> is our proposed revision merged from the current issues, with each change mapped to an issue; inspect it with <code>git diff pure..modified</code>: &lt;https://github.com/sorg-snoware/rstdwo/tree/modified&gt;.</li>
+<li>Comments are still being collected, verified and consolidated clause by clause.</li>
+</ul>
+<h3 id="what-kind-of-feedback-helps-most">What kind of feedback helps most</h3>
+<p>These are just <strong>suggestions about where to start</strong>, not judgments about the technical content of the rules. Final decisions belong to the discussion and to the drafting group:</p>
+<table>
+<thead><tr><th>Area</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>Readability</td><td>A rule, its positive example and its counter-example are squeezed into one line, so the boundary of the constraint is easy to miss</td></tr>
+<tr><td>Runnable examples</td><td>Examples that do not compile, comments that mismatch actual output, or snippets that lose coherence after a page break (e.g. Rules 6.4, 15.1.3)</td></tr>
+<tr><td>Technical accuracy</td><td>Explanations inconsistent with the Rust specification or compiler behavior (e.g. Rule 10.4 on omitting the ABI)</td></tr>
+<tr><td>Terminology</td><td><code>外部函数调用接口</code> vs <code>外部函数接口</code>, <code>错误处理</code> vs <code>出错处理</code>, and whether terms match current Chinese Rust documentation usage (e.g. keep <code>crate</code>, <code>trait</code>; use <code>生命周期</code> for lifetime)</td></tr>
+<tr><td>Practice &amp; scope</td><td>Alignment with rustfmt/Clippy and common practice; omissions such as the <code>?</code> operator; arena/third-party strategies as optional notes rather than mandatory rules</td></tr>
+</tbody>
+</table>
+<p>Other findings are just as welcome. This table is a starting point, not a boundary.</p>
+<h3 id="how-to-take-part">How to take part</h3>
+<p>Open an issue or a pull request at the GitHub repo &lt;https://github.com/sorg-snoware/rstdwo&gt; (Gitee backup: &lt;https://gitee.com/rustembed/rstdwo&gt;; issue tracker: &lt;https://github.com/sorg-snoware/rstdwo/issues&gt;). <strong>Please tag issues about the standard itself <code>std-issue</code>; Chinese and English are both fine. Contributors who wish to be credited will be named in the summary; anonymous feedback is welcome.</strong> A useful report usually contains:</p>
+<ol>
+<li><strong>Rule number</strong>, for example <code>Rule 15.2.7</code>;</li>
+<li><strong>Original text</strong>, quoted from the draft;</li>
+<li><strong>The problem</strong> — hard to read, example does not run, or conflict with another rule;</li>
+<li><strong>A suggestion</strong>, ideally with a minimal example that compiles.</li>
+</ol>
+<p>A page number and a short &quot;I can&#x27;t follow this&quot; is also fine; I&#x27;ll turn it into a form that can be submitted.</p>
+<h3 id="timeline">Timeline</h3>
+<ul>
+<li>Official public comment window: 11 December 2026 – 9 January 2027 (feedback phone <code>010-68205241</code>);</li>
+<li>Comment deadline: 29 December 2026;</li>
+<li>30 December 2026: consolidate the comments into one summary, submit it, and publish a copy.</li>
+</ul>
+<p>Original draft:</p>
+<ul>
+<li>Official notice: &lt;https://www.miit.gov.cn/gzcy/yjzj/art/2026/art_e848e1f54f454ea89245d9d7a398a6c5.html&gt;</li>
+<li>Draft PDF: &lt;https://std.miit.gov.cn/kjsStandproject/front/zxd/gsBatch/pdf?bzNo=2025-1115T-SJ&gt;</li>
+</ul>
+<p>The same material is listed in the site&#x27;s resource library as &quot;Rust Coding Rules (draft) — transcription&quot; so it can be reached from the resource page.</p>
